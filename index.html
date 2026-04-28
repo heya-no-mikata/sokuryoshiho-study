@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>測量士補 直前合格プログラム</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700;900&family=Noto+Sans+JP:wght@300;400;700&family=Share+Tech+Mono&display=swap');
+
+:root {
+–bg: #0a0e1a;
+–surface: #111827;
+–surface2: #1a2236;
+–accent: #f5a623;
+–accent2: #e8512a;
+–blue: #3b8fd4;
+–green: #27ae60;
+–text: #e8eaf0;
+–text-muted: #8892a4;
+–border: rgba(255,255,255,0.08);
+}
+
+- { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+background: var(–bg);
+color: var(–text);
+font-family: ‘Noto Sans JP’, sans-serif;
+min-height: 100vh;
+}
+
+/* ===== HEADER ===== */
+header {
+background: linear-gradient(135deg, #0a0e1a 0%, #1a1a2e 50%, #16213e 100%);
+border-bottom: 2px solid var(–accent);
+padding: 2rem;
+text-align: center;
+position: relative;
+overflow: hidden;
+}
+header::before {
+content: ‘’;
+position: absolute; inset: 0;
+background: repeating-linear-gradient(
+-45deg, transparent, transparent 20px,
+rgba(245,166,35,0.03) 20px, rgba(245,166,35,0.03) 21px
+);
+}
+.header-badge {
+display: inline-block;
+background: var(–accent2);
+color: #fff;
+font-family: ‘Share Tech Mono’, monospace;
+font-size: 0.7rem;
+padding: 3px 10px;
+letter-spacing: 2px;
+margin-bottom: 0.8rem;
+clip-path: polygon(4px 0, 100% 0, calc(100% - 4px) 100%, 0 100%);
+}
+header h1 {
+font-family: ‘Noto Serif JP’, serif;
+font-weight: 900;
+font-size: clamp(1.6rem, 4vw, 2.4rem);
+letter-spacing: 0.05em;
+line-height: 1.3;
+}
+.accent-text { color: var(–accent); }
+.header-sub {
+color: var(–text-muted);
+font-size: 0.85rem;
+margin-top: 0.5rem;
+font-family: ‘Share Tech Mono’, monospace;
+letter-spacing: 1px;
+}
+.countdown-bar {
+display: flex;
+justify-content: center;
+gap: 1.5rem;
+margin-top: 1.2rem;
+flex-wrap: wrap;
+}
+.count-item {
+background: rgba(245,166,35,0.1);
+border: 1px solid rgba(245,166,35,0.3);
+padding: 0.4rem 1rem;
+text-align: center;
+clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+}
+.count-num {
+font-family: ‘Share Tech Mono’, monospace;
+font-size: 1.5rem;
+color: var(–accent);
+display: block;
+}
+.count-label { font-size: 0.7rem; color: var(–text-muted); }
+
+/* ===== NAV TABS ===== */
+.tabs {
+display: flex;
+background: var(–surface);
+border-bottom: 1px solid var(–border);
+overflow-x: auto;
+scrollbar-width: none;
+}
+.tabs::-webkit-scrollbar { display: none; }
+.tab-btn {
+flex-shrink: 0;
+padding: 0.9rem 1.5rem;
+background: none;
+border: none;
+color: var(–text-muted);
+font-family: ‘Noto Sans JP’, sans-serif;
+font-size: 0.85rem;
+cursor: pointer;
+border-bottom: 2px solid transparent;
+transition: all 0.2s;
+white-space: nowrap;
+}
+.tab-btn:hover { color: var(–text); background: var(–surface2); }
+.tab-btn.active { color: var(–accent); border-bottom-color: var(–accent); }
+
+/* ===== PANELS ===== */
+.panel { display: none; padding: 1.5rem; max-width: 960px; margin: 0 auto; }
+.panel.active { display: block; }
+
+/* ===== SCHEDULE ===== */
+.phase-card {
+background: var(–surface);
+border: 1px solid var(–border);
+border-left: 3px solid var(–accent);
+margin-bottom: 1rem;
+padding: 1.2rem;
+position: relative;
+}
+.phase-card.phase2 { border-left-color: var(–blue); }
+.phase-card.phase3 { border-left-color: var(–accent2); }
+.phase-card.phase4 { border-left-color: var(–green); }
+
+.phase-title {
+font-family: ‘Share Tech Mono’, monospace;
+font-size: 0.7rem;
+letter-spacing: 2px;
+color: var(–text-muted);
+margin-bottom: 0.3rem;
+}
+.phase-name {
+font-family: ‘Noto Serif JP’, serif;
+font-size: 1.1rem;
+font-weight: 700;
+margin-bottom: 0.8rem;
+}
+.phase-days {
+display: flex;
+flex-wrap: wrap;
+gap: 0.5rem;
+}
+.day-item {
+background: var(–surface2);
+border: 1px solid var(–border);
+padding: 0.4rem 0.7rem;
+font-size: 0.8rem;
+min-width: 180px;
+}
+.day-item .day-num {
+font-family: ‘Share Tech Mono’, monospace;
+color: var(–accent);
+font-size: 0.7rem;
+display: block;
+margin-bottom: 2px;
+}
+.day-item.phase2 .day-num { color: var(–blue); }
+.day-item.phase3 .day-num { color: var(–accent2); }
+.day-item.phase4 .day-num { color: var(–green); }
+
+.tip-box {
+background: rgba(245,166,35,0.07);
+border: 1px solid rgba(245,166,35,0.2);
+padding: 0.8rem 1rem;
+font-size: 0.82rem;
+margin-top: 0.8rem;
+color: var(–text-muted);
+}
+.tip-box strong { color: var(–accent); }
+
+/* ===== SUBJECT OVERVIEW ===== */
+.subject-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+gap: 1rem;
+}
+.subject-card {
+background: var(–surface);
+border: 1px solid var(–border);
+padding: 1.2rem;
+}
+.subject-card h3 {
+font-family: ‘Noto Serif JP’, serif;
+font-size: 1rem;
+margin-bottom: 0.5rem;
+padding-bottom: 0.4rem;
+border-bottom: 1px solid var(–border);
+}
+.subject-card .meta {
+display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.6rem;
+}
+.tag {
+font-family: ‘Share Tech Mono’, monospace;
+font-size: 0.65rem;
+padding: 2px 8px;
+letter-spacing: 1px;
+clip-path: polygon(3px 0, 100% 0, calc(100% - 3px) 100%, 0 100%);
+}
+.tag-hard { background: rgba(232,81,42,0.2); color: var(–accent2); border: 1px solid rgba(232,81,42,0.3); }
+.tag-mid  { background: rgba(59,143,212,0.2); color: var(–blue); border: 1px solid rgba(59,143,212,0.3); }
+.tag-easy { background: rgba(39,174,96,0.2); color: var(–green); border: 1px solid rgba(39,174,96,0.3); }
+.tag-q    { background: rgba(245,166,35,0.15); color: var(–accent); border: 1px solid rgba(245,166,35,0.3); }
+
+.subject-card ul { padding-left: 1.2rem; font-size: 0.82rem; color: var(–text-muted); }
+.subject-card ul li { margin-bottom: 3px; }
+
+/* ===== QUIZ ===== */
+.quiz-controls {
+display: flex; gap: 0.8rem; flex-wrap: wrap; margin-bottom: 1.2rem; align-items: center;
+}
+select {
+background: var(–surface);
+border: 1px solid var(–border);
+color: var(–text);
+padding: 0.5rem 0.8rem;
+font-family: ‘Noto Sans JP’, sans-serif;
+font-size: 0.85rem;
+outline: none;
+cursor: pointer;
+}
+.btn {
+background: var(–accent);
+color: #000;
+border: none;
+padding: 0.55rem 1.2rem;
+font-family: ‘Noto Sans JP’, sans-serif;
+font-size: 0.85rem;
+font-weight: 700;
+cursor: pointer;
+clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+transition: opacity 0.2s;
+}
+.btn:hover { opacity: 0.85; }
+.btn.btn-secondary {
+background: var(–surface2);
+color: var(–text);
+border: 1px solid var(–border);
+clip-path: none;
+}
+
+.question-card {
+background: var(–surface);
+border: 1px solid var(–border);
+padding: 1.4rem;
+margin-bottom: 1rem;
+}
+.q-header {
+display: flex; justify-content: space-between; align-items: flex-start;
+margin-bottom: 1rem; gap: 1rem;
+}
+.q-num {
+font-family: ‘Share Tech Mono’, monospace;
+color: var(–text-muted); font-size: 0.75rem;
+}
+.q-subject {
+font-family: ‘Share Tech Mono’, monospace;
+font-size: 0.65rem; padding: 2px 8px;
+background: var(–surface2);
+color: var(–blue);
+border: 1px solid rgba(59,143,212,0.3);
+white-space: nowrap;
+}
+.q-text {
+font-size: 0.92rem; line-height: 1.8;
+margin-bottom: 1.2rem;
+}
+.options { display: flex; flex-direction: column; gap: 0.5rem; }
+.option-btn {
+background: var(–surface2);
+border: 1px solid var(–border);
+color: var(–text);
+padding: 0.7rem 1rem;
+text-align: left;
+cursor: pointer;
+font-family: ‘Noto Sans JP’, sans-serif;
+font-size: 0.85rem;
+transition: all 0.15s;
+display: flex; align-items: flex-start; gap: 0.7rem;
+line-height: 1.6;
+}
+.option-btn:hover:not(:disabled) { background: rgba(245,166,35,0.08); border-color: rgba(245,166,35,0.3); }
+.option-btn.correct { background: rgba(39,174,96,0.15); border-color: var(–green); color: #fff; }
+.option-btn.wrong   { background: rgba(232,81,42,0.15);  border-color: var(–accent2); }
+.option-btn:disabled { cursor: default; }
+.opt-label {
+font-family: ‘Share Tech Mono’, monospace;
+font-size: 0.75rem; color: var(–text-muted);
+flex-shrink: 0; padding-top: 2px;
+}
+
+.explanation {
+display: none;
+background: var(–surface2);
+border-left: 3px solid var(–green);
+padding: 1rem;
+margin-top: 1rem;
+font-size: 0.85rem;
+line-height: 1.8;
+}
+.explanation.show { display: block; }
+.explanation strong { color: var(–accent); }
+
+.quiz-score {
+background: var(–surface);
+border: 2px solid var(–accent);
+padding: 1.5rem;
+text-align: center;
+display: none;
+}
+.quiz-score.show { display: block; }
+.score-num {
+font-family: ‘Share Tech Mono’, monospace;
+font-size: 3rem;
+color: var(–accent);
+display: block;
+}
+
+.progress-wrap { margin-bottom: 0.5rem; }
+.progress-label { font-size: 0.75rem; color: var(–text-muted); margin-bottom: 4px; display: flex; justify-content: space-between; }
+.progress-bar { height: 4px; background: var(–surface2); border-radius: 2px; overflow: hidden; }
+.progress-fill { height: 100%; background: var(–accent); transition: width 0.3s; border-radius: 2px; }
+
+/* ===== CHECKLIST ===== */
+.check-section { margin-bottom: 1.5rem; }
+.check-section h3 {
+font-family: ‘Noto Serif JP’, serif;
+font-size: 1rem;
+margin-bottom: 0.7rem;
+color: var(–accent);
+letter-spacing: 0.05em;
+}
+.check-item {
+display: flex; align-items: flex-start; gap: 0.7rem;
+padding: 0.5rem 0; border-bottom: 1px solid var(–border);
+font-size: 0.85rem;
+}
+.check-item input[type=“checkbox”] {
+flex-shrink: 0; margin-top: 2px;
+accent-color: var(–accent);
+width: 14px; height: 14px; cursor: pointer;
+}
+.check-item label { cursor: pointer; line-height: 1.5; }
+.check-item.done label { text-decoration: line-through; color: var(–text-muted); }
+
+.save-note { font-size: 0.75rem; color: var(–text-muted); margin-top: 0.5rem; }
+
+/* ===== FORMULA ===== */
+.formula-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+gap: 0.8rem;
+}
+.formula-card {
+background: var(–surface);
+border: 1px solid var(–border);
+padding: 1rem;
+}
+.formula-card h4 {
+font-size: 0.82rem; color: var(–text-muted);
+margin-bottom: 0.5rem; letter-spacing: 1px;
+font-family: ‘Share Tech Mono’, monospace;
+}
+.formula {
+background: var(–surface2);
+border: 1px solid rgba(59,143,212,0.2);
+padding: 0.6rem;
+font-family: ‘Share Tech Mono’, monospace;
+font-size: 0.85rem;
+color: #a8d8ff;
+margin-bottom: 0.5rem;
+line-height: 1.6;
+}
+.formula-note { font-size: 0.78rem; color: var(–text-muted); line-height: 1.6; }
+</style>
+
+</head>
+<body>
+
+<header>
+  <div class="header-badge">国家試験 直前対策</div>
+  <h1>測量士補試験<br><span class="accent-text">19日間 完全合格プログラム</span></h1>
+  <div class="header-sub">2026年5月17日（日）試験 ／ 28問中18問正解で合格</div>
+  <div class="countdown-bar" id="countdown">
+    <div class="count-item"><span class="count-num" id="cnt-days">--</span><span class="count-label">DAYS</span></div>
+    <div class="count-item"><span class="count-num" id="cnt-hours">--</span><span class="count-label">HOURS</span></div>
+    <div class="count-item"><span class="count-num" id="cnt-mins">--</span><span class="count-label">MINS</span></div>
+  </div>
+</header>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="showTab('schedule', this)">📅 学習スケジュール</button>
+  <button class="tab-btn" onclick="showTab('subjects', this)">📚 科目ガイド</button>
+  <button class="tab-btn" onclick="showTab('quiz', this)">✏️ 練習問題</button>
+  <button class="tab-btn" onclick="showTab('checklist', this)">✅ 学習チェック</button>
+  <button class="tab-btn" onclick="showTab('formula', this)">📐 重要公式集</button>
+</div>
+
+<!-- ===== SCHEDULE ===== -->
+
+<div id="tab-schedule" class="panel active">
+  <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:1.2rem; line-height:1.8;">
+    今日4月28日から試験当日5月17日まで<strong style="color:var(--accent)">19日間</strong>。
+    1日1〜2時間の学習で合格ライン（28問中18問）を狙います。毎日の目標は明確に。
+  </p>
+
+  <div class="phase-card">
+    <div class="phase-title">PHASE 01 ── 4/28〜5/4（7日間）</div>
+    <div class="phase-name">⚡ 基礎インプット期</div>
+    <div class="phase-days">
+      <div class="day-item">
+        <span class="day-num">DAY 1 ─ 4/28（今日）</span>
+        測量の基礎・測量法・基準点測量の概念
+      </div>
+      <div class="day-item">
+        <span class="day-num">DAY 2 ─ 4/29</span>
+        基準点測量（トラバース測量・水準測量）
+      </div>
+      <div class="day-item">
+        <span class="day-num">DAY 3 ─ 4/30</span>
+        水準測量の計算・誤差処理
+      </div>
+      <div class="day-item">
+        <span class="day-num">DAY 4 ─ 5/1</span>
+        地形測量・写真測量の基礎知識
+      </div>
+      <div class="day-item">
+        <span class="day-num">DAY 5 ─ 5/2</span>
+        地図編集・GIS・地図投影
+      </div>
+      <div class="day-item">
+        <span class="day-num">DAY 6 ─ 5/3</span>
+        応用測量（路線・河川・土地）
+      </div>
+      <div class="day-item">
+        <span class="day-num">DAY 7 ─ 5/4</span>
+        全科目ざっくり復習＋苦手確認
+      </div>
+    </div>
+    <div class="tip-box">💡 <strong>ポイント：</strong>この段階は完璧を目指さない。各科目の「問われ方」を把握することが目的。参考書を読みながら過去問に目を通す。</div>
+  </div>
+
+  <div class="phase-card phase2">
+    <div class="phase-title">PHASE 02 ── 5/5〜5/11（7日間）</div>
+    <div class="phase-name">🔄 過去問集中演習期</div>
+    <div class="phase-days">
+      <div class="day-item phase2">
+        <span class="day-num">DAY 8 ─ 5/5</span>
+        過去問（令和5年度）全28問 時間計測
+      </div>
+      <div class="day-item phase2">
+        <span class="day-num">DAY 9 ─ 5/6</span>
+        過去問（令和4年度）全28問＋解説精読
+      </div>
+      <div class="day-item phase2">
+        <span class="day-num">DAY 10 ─ 5/7</span>
+        測量法・基準点測量 苦手問題集中
+      </div>
+      <div class="day-item phase2">
+        <span class="day-num">DAY 11 ─ 5/8</span>
+        過去問（令和3年度）全28問
+      </div>
+      <div class="day-item phase2">
+        <span class="day-num">DAY 12 ─ 5/9</span>
+        計算問題特訓（トラバース・水準測量）
+      </div>
+      <div class="day-item phase2">
+        <span class="day-num">DAY 13 ─ 5/10</span>
+        写真測量・地図編集 弱点補強
+      </div>
+      <div class="day-item phase2">
+        <span class="day-num">DAY 14 ─ 5/11</span>
+        過去問（令和2年度）全28問
+      </div>
+    </div>
+    <div class="tip-box" style="border-color:rgba(59,143,212,0.3); background:rgba(59,143,212,0.05);">
+      💡 <strong style="color:var(--blue)">ポイント：</strong>過去問は国土地理院HPで無料公開（過去5年分）。間違えた問題には必ずチェックをつけ、翌日見直す。解説を読んで「なぜ正解か」を言語化する。
+    </div>
+  </div>
+
+  <div class="phase-card phase3">
+    <div class="phase-title">PHASE 03 ── 5/12〜5/15（4日間）</div>
+    <div class="phase-name">🎯 弱点集中・総仕上げ期</div>
+    <div class="phase-days">
+      <div class="day-item phase3">
+        <span class="day-num">DAY 15 ─ 5/12</span>
+        間違えた問題だけを全て解き直し
+      </div>
+      <div class="day-item phase3">
+        <span class="day-num">DAY 16 ─ 5/13</span>
+        令和5年・令和4年を再度通しで解く（目標：22問以上正解）
+      </div>
+      <div class="day-item phase3">
+        <span class="day-num">DAY 17 ─ 5/14</span>
+        測量法規・公共測量作業規程の文章問題チェック
+      </div>
+      <div class="day-item phase3">
+        <span class="day-num">DAY 18 ─ 5/15</span>
+        重要公式・用語の最終確認（軽めに）
+      </div>
+    </div>
+    <div class="tip-box" style="border-color:rgba(232,81,42,0.3); background:rgba(232,81,42,0.05);">
+      💡 <strong style="color:var(--accent2)">ポイント：</strong>この時期に新しい知識を詰め込まない。知っている問題を確実に取ることに集中。
+    </div>
+  </div>
+
+  <div class="phase-card phase4">
+    <div class="phase-title">PHASE 04 ── 5/16〜5/17</div>
+    <div class="phase-name">🏁 前日・当日</div>
+    <div class="phase-days">
+      <div class="day-item phase4">
+        <span class="day-num">DAY 19 ─ 5/16（前日）</span>
+        公式集・法令条文を軽く眺める。早めに就寝
+      </div>
+      <div class="day-item phase4">
+        <span class="day-num">DAY 20 ─ 5/17（当日）</span>
+        試験は13:30〜16:30。昼食済ませて余裕を持って会場へ
+      </div>
+    </div>
+    <div class="tip-box" style="border-color:rgba(39,174,96,0.3); background:rgba(39,174,96,0.05);">
+      💡 <strong style="color:var(--green)">持ち物：</strong>受験票・HBの鉛筆または0.5mmシャープペン・消しゴム・電卓（関数電卓可）・時計
+    </div>
+  </div>
+</div>
+
+<!-- ===== SUBJECTS ===== -->
+
+<div id="tab-subjects" class="panel">
+  <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:1.2rem; line-height:1.8;">
+    28問の出題構成と優先度。<strong style="color:var(--accent)">計算問題は8〜11問</strong>出題され、捨てると合格が難しくなります。
+  </p>
+  <div class="subject-grid">
+    <div class="subject-card">
+      <h3>📜 測量法規・一般知識</h3>
+      <div class="meta">
+        <span class="tag tag-easy">易〜中</span>
+        <span class="tag tag-q">約3〜4問</span>
+        <span class="tag tag-easy">最優先</span>
+      </div>
+      <ul>
+        <li>測量法の目的・測量士補の業務</li>
+        <li>公共測量・基本測量の違い</li>
+        <li>測量の基準（地球楕円体・ジオイド）</li>
+        <li>技術者倫理・個人情報保護</li>
+        <li>三次元点群測量（近年追加）</li>
+      </ul>
+    </div>
+    <div class="subject-card">
+      <h3>📍 基準点測量</h3>
+      <div class="meta">
+        <span class="tag tag-hard">難</span>
+        <span class="tag tag-q">約6〜7問</span>
+        <span class="tag tag-hard">計算必須</span>
+      </div>
+      <ul>
+        <li>トラバース測量・座標計算</li>
+        <li>GNSS測量（GPS・電子基準点）</li>
+        <li>三角測量・三辺測量</li>
+        <li>方位角・閉合比の計算</li>
+        <li>測量機器（トータルステーション等）</li>
+      </ul>
+    </div>
+    <div class="subject-card">
+      <h3>📏 水準測量</h3>
+      <div class="meta">
+        <span class="tag tag-mid">中</span>
+        <span class="tag tag-q">約3〜4問</span>
+        <span class="tag tag-hard">計算あり</span>
+      </div>
+      <ul>
+        <li>直接水準測量・間接水準測量</li>
+        <li>標高計算・誤差の処理</li>
+        <li>水準測量の精度と等級</li>
+        <li>レベルの検査・調整</li>
+      </ul>
+    </div>
+    <div class="subject-card">
+      <h3>🗻 地形測量</h3>
+      <div class="meta">
+        <span class="tag tag-mid">中</span>
+        <span class="tag tag-q">約3〜4問</span>
+      </div>
+      <ul>
+        <li>等高線の性質・読み方</li>
+        <li>数値地形モデル（DEM）</li>
+        <li>細部測量・地形・地物の表示</li>
+        <li>面積計算（座標法）</li>
+      </ul>
+    </div>
+    <div class="subject-card">
+      <h3>📸 写真測量・リモセン</h3>
+      <div class="meta">
+        <span class="tag tag-mid">中</span>
+        <span class="tag tag-q">約3〜4問</span>
+        <span class="tag tag-hard">計算あり</span>
+      </div>
+      <ul>
+        <li>空中写真の撮影計画・重複度</li>
+        <li>写真縮尺・撮影高度の計算</li>
+        <li>空中三角測量・数値図化</li>
+        <li>UAV測量・オルソ画像</li>
+        <li>衛星リモートセンシング</li>
+      </ul>
+    </div>
+    <div class="subject-card">
+      <h3>🗺️ 地図編集・GIS</h3>
+      <div class="meta">
+        <span class="tag tag-easy">易〜中</span>
+        <span class="tag tag-q">約3〜4問</span>
+        <span class="tag tag-easy">暗記中心</span>
+      </div>
+      <ul>
+        <li>地形図・地図の図式記号</li>
+        <li>地図投影（UTM・平面直角座標）</li>
+        <li>GISのデータ構造（ベクタ・ラスタ）</li>
+        <li>地名・縮尺・図郭</li>
+      </ul>
+    </div>
+    <div class="subject-card">
+      <h3>🛣️ 応用測量</h3>
+      <div class="meta">
+        <span class="tag tag-mid">中</span>
+        <span class="tag tag-q">約3〜4問</span>
+        <span class="tag tag-hard">計算あり</span>
+      </div>
+      <ul>
+        <li>路線測量（曲線設置・IP法）</li>
+        <li>河川測量・縦横断図</li>
+        <li>土地・建物の面積計算</li>
+        <li>用地測量</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="tip-box" style="margin-top:1rem; font-size:0.85rem;">
+    <strong>📊 合格戦略：</strong>
+    全科目を「完璧に」する必要はありません。
+    <strong>測量法規（満点狙い）＋地図編集（暗記で取れる）＋水準測量（計算パターン習得）</strong>で安定して12〜14問確保。残り4問を基準点・写真・応用から取れば合格ラインの18問に達します。
+  </div>
+</div>
+
+<!-- ===== QUIZ ===== -->
+
+<div id="tab-quiz" class="panel">
+  <div class="quiz-controls">
+    <select id="quiz-subject">
+      <option value="all">全科目</option>
+      <option value="law">測量法規</option>
+      <option value="control">基準点測量</option>
+      <option value="leveling">水準測量</option>
+      <option value="photo">写真測量</option>
+      <option value="map">地図編集</option>
+      <option value="applied">応用測量</option>
+    </select>
+    <button class="btn" onclick="startQuiz()">問題を出す</button>
+    <span id="quiz-status" style="font-family:'Share Tech Mono',monospace; font-size:0.8rem; color:var(--text-muted);"></span>
+  </div>
+
+  <div id="quiz-progress" class="progress-wrap" style="display:none;">
+    <div class="progress-label"><span>進捗</span><span id="prog-text"></span></div>
+    <div class="progress-bar"><div class="progress-fill" id="prog-fill"></div></div>
+  </div>
+
+  <div id="quiz-container"></div>
+
+  <div class="quiz-score" id="quiz-result">
+    <span class="score-num" id="score-display"></span>
+    <p id="score-msg" style="color:var(--text-muted); margin: 0.5rem 0;"></p>
+    <button class="btn" onclick="startQuiz()" style="margin-top:1rem;">もう一度</button>
+  </div>
+</div>
+
+<!-- ===== CHECKLIST ===== -->
+
+<div id="tab-checklist" class="panel">
+  <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:1.2rem;">
+    理解できたらチェックを入れましょう。チェック状態はブラウザに保存されます。
+  </p>
+
+  <div class="check-section">
+    <h3>📜 測量法規・一般知識</h3>
+    <div class="check-item" id="ci-1"><input type="checkbox" id="c1" onchange="saveCheck()"><label for="c1">測量法の目的・測量士補の定義と業務範囲を説明できる</label></div>
+    <div class="check-item" id="ci-2"><input type="checkbox" id="c2" onchange="saveCheck()"><label for="c2">基本測量・公共測量・一般測量の違いを区別できる</label></div>
+    <div class="check-item" id="ci-3"><input type="checkbox" id="c3" onchange="saveCheck()"><label for="c3">測量の基準（GRS80楕円体・ジオイド・標高）を理解している</label></div>
+    <div class="check-item" id="ci-4"><input type="checkbox" id="c4" onchange="saveCheck()"><label for="c4">世界測地系・日本測地系の違いを説明できる</label></div>
+    <div class="check-item" id="ci-5"><input type="checkbox" id="c5" onchange="saveCheck()"><label for="c5">三次元点群測量の概要を理解している</label></div>
+  </div>
+
+  <div class="check-section">
+    <h3>📍 基準点測量</h3>
+    <div class="check-item" id="ci-6"><input type="checkbox" id="c6" onchange="saveCheck()"><label for="c6">トラバース測量の計算（偏角・方位角・座標計算）ができる</label></div>
+    <div class="check-item" id="ci-7"><input type="checkbox" id="c7" onchange="saveCheck()"><label for="c7">GNSS測量の原理・精度・スタティック法とキネマティック法を理解している</label></div>
+    <div class="check-item" id="ci-8"><input type="checkbox" id="c8" onchange="saveCheck()"><label for="c8">閉合比・閉合差の計算ができる</label></div>
+    <div class="check-item" id="ci-9"><input type="checkbox" id="c9" onchange="saveCheck()"><label for="c9">電子基準点・VRS測量を理解している</label></div>
+  </div>
+
+  <div class="check-section">
+    <h3>📏 水準測量</h3>
+    <div class="check-item" id="ci-10"><input type="checkbox" id="c10" onchange="saveCheck()"><label for="c10">直接水準測量の計算（後視・前視・標高差）ができる</label></div>
+    <div class="check-item" id="ci-11"><input type="checkbox" id="c11" onchange="saveCheck()"><label for="c11">閉合水準測量の誤差配分ができる</label></div>
+    <div class="check-item" id="ci-12"><input type="checkbox" id="c12" onchange="saveCheck()"><label for="c12">1級・2級水準測量の許容誤差を覚えている</label></div>
+  </div>
+
+  <div class="check-section">
+    <h3>📸 写真測量</h3>
+    <div class="check-item" id="ci-13"><input type="checkbox" id="c13" onchange="saveCheck()"><label for="c13">写真縮尺 = 焦点距離 ÷ 撮影高度 の計算ができる</label></div>
+    <div class="check-item" id="ci-14"><input type="checkbox" id="c14" onchange="saveCheck()"><label for="c14">コース重複60%・隣接重複30%の意味を理解している</label></div>
+    <div class="check-item" id="ci-15"><input type="checkbox" id="c15" onchange="saveCheck()"><label for="c15">オルソ画像・DSM・点群データの違いを説明できる</label></div>
+    <div class="check-item" id="ci-16"><input type="checkbox" id="c16" onchange="saveCheck()"><label for="c16">UAV測量の特徴・地上解像度の計算ができる</label></div>
+  </div>
+
+  <div class="check-section">
+    <h3>🗺️ 地図編集・GIS</h3>
+    <div class="check-item" id="ci-17"><input type="checkbox" id="c17" onchange="saveCheck()"><label for="c17">平面直角座標系（19系）の概要を理解している</label></div>
+    <div class="check-item" id="ci-18"><input type="checkbox" id="c18" onchange="saveCheck()"><label for="c18">UTM図法・ガウス・クリューゲル投影を説明できる</label></div>
+    <div class="check-item" id="ci-19"><input type="checkbox" id="c19" onchange="saveCheck()"><label for="c19">GISのベクタデータ・ラスタデータの特徴を区別できる</label></div>
+    <div class="check-item" id="ci-20"><input type="checkbox" id="c20" onchange="saveCheck()"><label for="c20">国土基本図・地形図の図式記号を主要なものを知っている</label></div>
+  </div>
+
+  <div class="check-section">
+    <h3>🛣️ 応用測量</h3>
+    <div class="check-item" id="ci-21"><input type="checkbox" id="c21" onchange="saveCheck()"><label for="c21">単曲線の設置計算（IA・R・CL等）の基本を理解している</label></div>
+    <div class="check-item" id="ci-22"><input type="checkbox" id="c22" onchange="saveCheck()"><label for="c22">座標法による面積計算ができる</label></div>
+    <div class="check-item" id="ci-23"><input type="checkbox" id="c23" onchange="saveCheck()"><label for="c23">縦断図・横断図の読み方を理解している</label></div>
+  </div>
+
+  <p class="save-note">※ チェックはブラウザのlocalStorageに保存されます（このページを閉じても維持）</p>
+</div>
+
+<!-- ===== FORMULA ===== -->
+
+<div id="tab-formula" class="panel">
+  <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:1.2rem; line-height:1.8;">
+    試験に頻出の重要公式・数値まとめ。前日の最終確認に活用してください。
+  </p>
+  <div class="formula-grid">
+    <div class="formula-card">
+      <h4>水準測量 ─ 標高差</h4>
+      <div class="formula">h = BS - FS<br>（後視 − 前視）</div>
+      <div class="formula-note">BSは後視（既知点に立てた目盛）、FSは前視（未知点）。高い方が大きい数字。</div>
+    </div>
+    <div class="formula-card">
+      <h4>水準測量 ─ 許容誤差</h4>
+      <div class="formula">1級: ±2.5mm√S<br>2級: ±5mm√S<br>（S:路線長km）</div>
+      <div class="formula-note">往復差の許容限界。Sは片道km。頻出数値なので必ず暗記。</div>
+    </div>
+    <div class="formula-card">
+      <h4>トラバース ─ 方位角</h4>
+      <div class="formula">α(n+1) = αn + β - 180°<br>（左折の場合）</div>
+      <div class="formula-note">交角βは次辺との角度。0〜360°の範囲に収める。</div>
+    </div>
+    <div class="formula-card">
+      <h4>座標計算（トラバース）</h4>
+      <div class="formula">ΔX = L・cos α<br>ΔY = L・sin α</div>
+      <div class="formula-note">αは方位角、Lは辺長。北方向がX（縦軸）、東方向がY（横軸）。</div>
+    </div>
+    <div class="formula-card">
+      <h4>閉合比</h4>
+      <div class="formula">閉合比 = √(ΔX²+ΔY²) / Σl</div>
+      <div class="formula-note">ΔX・ΔYは閉合誤差、Σlは全辺長の合計。小さいほど精度良。</div>
+    </div>
+    <div class="formula-card">
+      <h4>写真縮尺</h4>
+      <div class="formula">m = f / H<br>（1/mが縮尺分母）</div>
+      <div class="formula-note">f:焦点距離(mm)、H:撮影高度(m)。単位統一に注意。</div>
+    </div>
+    <div class="formula-card">
+      <h4>撮影基線長</h4>
+      <div class="formula">B = ma・b・(1-p/100)</div>
+      <div class="formula-note">ma:縮尺分母、b:フィルム/センサ辺長(m)、p:コース重複率(%)。</div>
+    </div>
+    <div class="formula-card">
+      <h4>座標法 ─ 面積</h4>
+      <div class="formula">2A = |Σ(Xi(Yi+1 - Yi-1))|</div>
+      <div class="formula-note">隣接する点の座標で計算。符号に注意し絶対値をとる。</div>
+    </div>
+    <div class="formula-card">
+      <h4>単曲線 ─ 曲線長</h4>
+      <div class="formula">CL = π・R・IA / 180</div>
+      <div class="formula-note">R:曲線半径(m)、IA:交角(°)。弧長の計算。</div>
+    </div>
+    <div class="formula-card">
+      <h4>単曲線 ─ 接線長</h4>
+      <div class="formula">TL = R・tan(IA/2)</div>
+      <div class="formula-note">BCからIPまでの距離。道路線形の設計で使用。</div>
+    </div>
+    <div class="formula-card">
+      <h4>楕円体・ジオイド</h4>
+      <div class="formula">楕円体高 h = H + N<br>（H:標高、N:ジオイド高）</div>
+      <div class="formula-note">GNSSで得るのは楕円体高。水準測量が与えるのは正標高（H）。</div>
+    </div>
+    <div class="formula-card">
+      <h4>地上解像度（UAV）</h4>
+      <div class="formula">GSD = H・p / f<br>（p:画素サイズmm）</div>
+      <div class="formula-note">GSDが小さいほど高精細。飛行高度と解像度はトレードオフ。</div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===== COUNTDOWN =====
+function updateCountdown() {
+  const exam = new Date('2026-05-17T13:30:00+09:00');
+  const now = new Date();
+  const diff = exam - now;
+  if (diff <= 0) {
+    document.getElementById('cnt-days').textContent = '0';
+    document.getElementById('cnt-hours').textContent = '0';
+    document.getElementById('cnt-mins').textContent = '0';
+    return;
+  }
+  const days = Math.floor(diff / 86400000);
+  const hours = Math.floor((diff % 86400000) / 3600000);
+  const mins = Math.floor((diff % 3600000) / 60000);
+  document.getElementById('cnt-days').textContent = days;
+  document.getElementById('cnt-hours').textContent = hours;
+  document.getElementById('cnt-mins').textContent = mins;
+}
+updateCountdown();
+setInterval(updateCountdown, 60000);
+
+// ===== TABS =====
+function showTab(id, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ===== CHECKLIST =====
+function saveCheck() {
+  const state = {};
+  for (let i = 1; i <= 23; i++) {
+    const el = document.getElementById('c' + i);
+    if (el) state['c' + i] = el.checked;
+    const ci = document.getElementById('ci-' + i);
+    if (ci && el) ci.classList.toggle('done', el.checked);
+  }
+  try { localStorage.setItem('sokuryou_checks', JSON.stringify(state)); } catch(e) {}
+}
+function loadCheck() {
+  try {
+    const saved = JSON.parse(localStorage.getItem('sokuryou_checks') || '{}');
+    for (let i = 1; i <= 23; i++) {
+      const el = document.getElementById('c' + i);
+      if (el && saved['c' + i]) {
+        el.checked = true;
+        const ci = document.getElementById('ci-' + i);
+        if (ci) ci.classList.add('done');
+      }
+    }
+  } catch(e) {}
+}
+loadCheck();
+
+// ===== QUIZ DATA =====
+const questions = [
+  {
+    subject: 'law',
+    q: '測量法において、国の行う基本測量及び国の機関が行う公共測量に要する費用は誰が負担するか。',
+    opts: ['都道府県', '市町村', '国', '測量を行う者', '受益者'],
+    ans: 2,
+    exp: '測量法第9条により、基本測量および国の機関が行う公共測量に要する費用は<strong>国が負担</strong>します。都道府県・市町村が行う公共測量の費用はそれぞれの地方公共団体が負担します。'
+  },
+  {
+    subject: 'law',
+    q: '次の記述のうち、測量法に基づく「測量士補」の説明として最も適切なものはどれか。',
+    opts: [
+      '測量計画を作成し、独自に測量を実施できる。',
+      '測量士の作成した計画に従い測量に従事できる。',
+      '建設関係の測量のみを行うことができる。',
+      '測量機器の製造・販売に関与する者のことである。',
+      '5年以上の実務経験がないと登録できない。'
+    ],
+    ans: 1,
+    exp: '測量士補は、<strong>測量士の作成した計画に従い測量に従事する</strong>資格者です（測量法第3条）。測量士は自ら計画を作成して測量を実施できますが、測量士補は補助者として従事します。実務経験の年数制限はなく、試験合格で登録できます。'
+  },
+  {
+    subject: 'law',
+    q: '日本の測量の基準について、正しい記述はどれか。',
+    opts: [
+      '標高の基準は日本水準原点であり、その値は東京湾平均海面上24.4140mである。',
+      '測量の基準となる楕円体はベッセル楕円体である。',
+      '平面位置の基準は世界測地系（GRS80楕円体）に基づくJGD2011である。',
+      '経度・緯度の原点は明石市に置かれている。',
+      '地球の形状は完全な球として扱われる。'
+    ],
+    ans: 2,
+    exp: '日本の測量における平面位置の基準は、<strong>世界測地系（GRS80楕円体）に基づくJGD2011（日本測地系2011）</strong>です。かつてはベッセル楕円体が使われていましたが、2002年に世界測地系へ移行しました。日本水準原点の値は24.3900mです。'
+  },
+  {
+    subject: 'control',
+    q: 'A点からB点へトラバース測量を行った。AB間の距離を100m、方位角を45°00′00″とした場合、X方向（北方向）の緯距（ΔX）として正しいものはどれか。（小数第2位四捨五入）',
+    opts: ['50.00m', '70.71m', '86.60m', '100.00m', '141.42m'],
+    ans: 1,
+    exp: '緯距 ΔX = L・cos α = 100 × cos 45° = 100 × 0.7071 ≒ <strong>70.71m</strong><br>経距 ΔY = L・sin α = 100 × sin 45° ≒ 70.71m<br>方位角45°は北東45°方向なので、X・Yとも同じ値になります。'
+  },
+  {
+    subject: 'control',
+    q: 'GNSS測量に関する記述のうち、正しいものはどれか。',
+    opts: [
+      'スタティック測量は移動しながら連続して計測を行う方法である。',
+      'キネマティック測量は長時間静止して精密な座標を求める方法である。',
+      'VRS方式はネットワーク型RTK-GNSSの一種である。',
+      'GNSSは衛星が1機あれば位置決定が可能である。',
+      '電子基準点は全国に約100か所設置されている。'
+    ],
+    ans: 2,
+    exp: '<strong>VRS（仮想基準点）方式</strong>はネットワーク型RTK-GNSSの代表的な手法です。複数の電子基準点のデータを利用して仮想的な基準点を作り、1台のGNSS受信機でも高精度な位置決定が可能です。スタティック測量は長時間静止、キネマティックは移動しながら計測します。電子基準点は全国に約1,300か所あります。'
+  },
+  {
+    subject: 'leveling',
+    q: '次のような直接水準測量を行った。地点Aの標高が50.000m、後視（BS）=1.234m、前視（FS）=0.856mのとき、地点Bの標高はいくらか。',
+    opts: ['49.622m', '50.378m', '51.234m', '50.856m', '49.766m'],
+    ans: 1,
+    exp: '地点Bの標高 = Aの標高 + BS - FS = 50.000 + 1.234 - 0.856 = <strong>50.378m</strong><br>標高差 h = BS - FS = 1.234 - 0.856 = +0.378m（Bの方が高い）'
+  },
+  {
+    subject: 'leveling',
+    q: '1級水準測量の往復差の許容誤差として正しいものはどれか。ただしSは片道の路線長（km）とする。',
+    opts: ['±1.0mm√S', '±2.5mm√S', '±5.0mm√S', '±10mm√S', '±20mm√S'],
+    ans: 1,
+    exp: '<strong>1級水準測量の許容誤差は ±2.5mm√S</strong>（Sは片道の路線長km）。2級は±5mm√S。この数値は頻出なので必ず暗記してください。公共測量作業規程の準則に規定されています。'
+  },
+  {
+    subject: 'photo',
+    q: '焦点距離 152mm のカメラを用いて、撮影高度 3,040m で空中写真撮影を行った場合、写真縮尺（分母）として正しいものはどれか。',
+    opts: ['1/10,000', '1/15,000', '1/20,000', '1/25,000', '1/30,000'],
+    ans: 2,
+    exp: '写真縮尺 = 焦点距離 ÷ 撮影高度 = 0.152m ÷ 3,040m = 1/20,000<br>∴ 縮尺分母 = <strong>20,000</strong><br>単位を統一する（mmをmに換算：152mm = 0.152m）のがポイント。'
+  },
+  {
+    subject: 'photo',
+    q: '空中写真撮影におけるコース重複度（オーバーラップ）の標準値として正しいものはどれか。',
+    opts: ['30%以上', '60%以上', '80%以上', '20%以上', '50%以上'],
+    ans: 1,
+    exp: '空中写真撮影では、隣接する写真との重複度として<strong>コース重複（前後）は60%以上</strong>、隣接コース間の重複（サイドラップ）は30%以上が標準とされています。これによりステレオ視と三角測量に必要な重複が確保されます。'
+  },
+  {
+    subject: 'map',
+    q: '日本の平面直角座標系に関する記述のうち、誤っているものはどれか。',
+    opts: [
+      '全国を19のゾーンに分けて適用している。',
+      'ガウス・クリューゲル図法を採用している。',
+      '縮尺係数は1.0000である。',
+      '各座標系の中央経線上の縮尺係数は0.9999である。',
+      'Y軸は中央経線に平行な東西方向の座標軸である。'
+    ],
+    ans: 2,
+    exp: '平面直角座標系の中央経線上の縮尺係数は<strong>0.9999</strong>（縮小）です。縮尺係数が1.0000となるのは中央経線から約90km離れた位置になります。この縮尺係数を誤りとしている選択肢3が誤りです。'
+  },
+  {
+    subject: 'map',
+    q: 'GIS（地理情報システム）のデータ形式に関する記述のうち、正しいものはどれか。',
+    opts: [
+      'ベクタデータはグリッド（格子）状のセルで地理情報を表現する。',
+      'ラスタデータは点・線・面の要素で地理情報を表現する。',
+      'ラスタデータは衛星画像や航空写真の格納に適している。',
+      'ベクタデータは地形の標高値の連続的な変化の表現に最も適している。',
+      'ベクタデータとラスタデータは相互変換ができない。'
+    ],
+    ans: 2,
+    exp: '<strong>ラスタデータ</strong>はグリッド（格子）状のセルで表現し、衛星画像・航空写真・DEMなどの格納に適しています。<strong>ベクタデータ</strong>は点・線・面（ポリゴン）で地物を表現し、道路や行政界などの表現に適しています。相互変換も可能です。'
+  },
+  {
+    subject: 'applied',
+    q: '半径R=200m、交角IA=60°の単曲線について、曲線長CLを求めよ。（π≒3.14159）',
+    opts: ['約157.08m', '约104.72m', '約209.44m', '約125.66m', '約188.50m'],
+    ans: 2,
+    exp: 'CL = π × R × IA / 180<br>= 3.14159 × 200 × 60 / 180<br>= 3.14159 × 200 × (1/3)<br>≒ <strong>209.44m</strong>'
+  },
+  {
+    subject: 'applied',
+    q: '座標法による面積計算において、次の3点 A(0,0)、B(4,0)、C(2,3) で構成される三角形の面積として正しいものはどれか。',
+    opts: ['4.0m²', '6.0m²', '8.0m²', '10.0m²', '12.0m²'],
+    ans: 1,
+    exp: '座標法（ガウスの公式）：<br>2A = |x_A(y_B - y_C) + x_B(y_C - y_A) + x_C(y_A - y_B)|<br>= |0(0-3) + 4(3-0) + 2(0-0)|<br>= |0 + 12 + 0| = 12<br>A = 12/2 = <strong>6.0m²</strong>'
+  },
+  {
+    subject: 'law',
+    q: '公共測量について、正しい記述はどれか。',
+    opts: [
+      '測量成果は国土地理院に送付する義務はない。',
+      '測量計画機関は作業規程の準則に従い作業規程を定めなければならない。',
+      '公共測量の実施にあたり、基本測量の成果を利用することは禁止されている。',
+      '民間企業が行う測量はすべて公共測量に該当する。',
+      '公共測量は測量士補のみが実施できる。'
+    ],
+    ans: 1,
+    exp: '測量計画機関（国、地方公共団体など）は、<strong>公共測量作業規程の準則に従い、自らの作業規程を定めなければならない</strong>（測量法第34条）。測量成果は国土地理院への提出が必要です。公共測量では基本測量の成果の利用が推奨されています。'
+  },
+  {
+    subject: 'control',
+    q: '結合トラバースにおいて、角の閉合差が+36″であった。観測点数が6点の場合、各測点への角誤差の配分はどのように行うか。',
+    opts: [
+      '各測点に+6″ずつ加える。',
+      '各測点に-6″ずつ加える。',
+      '各測点に+4″ずつ加える。',
+      '各測点に-4″ずつ加える。',
+      '辺長に比例して配分する。'
+    ],
+    ans: 1,
+    exp: '閉合差+36″を消去するには、各測点で-36″÷6 = <strong>-6″ずつ配分</strong>します（等配分法）。閉合差の符号と逆の符号で配分するのがポイントです。辺長比例配分は距離への誤差配分で使います。'
+  }
+];
+
+let currentQuestions = [];
+let currentIdx = 0;
+let answered = 0;
+let correct = 0;
+
+function startQuiz() {
+  const subj = document.getElementById('quiz-subject').value;
+  currentQuestions = subj === 'all'
+    ? [...questions].sort(() => Math.random() - 0.5)
+    : questions.filter(q => q.subject === subj).sort(() => Math.random() - 0.5);
+
+  if (currentQuestions.length === 0) {
+    document.getElementById('quiz-container').innerHTML =
+      '<p style="color:var(--text-muted); padding:1rem;">この科目の問題は準備中です。</p>';
+    return;
+  }
+  currentIdx = 0; answered = 0; correct = 0;
+  document.getElementById('quiz-result').classList.remove('show');
+  document.getElementById('quiz-progress').style.display = 'block';
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = currentQuestions[currentIdx];
+  const total = currentQuestions.length;
+  const pct = Math.round((answered / total) * 100);
+  document.getElementById('prog-text').textContent = `${answered}/${total}`;
+  document.getElementById('prog-fill').style.width = pct + '%';
+
+  const subjectNames = {
+    law: '測量法規', control: '基準点測量', leveling: '水準測量',
+    photo: '写真測量', map: '地図編集', applied: '応用測量'
+  };
+
+  const optsHTML = q.opts.map((o, i) =>
+    `<button class="option-btn" onclick="selectAnswer(${i})" id="opt-${i}">
+      <span class="opt-label">${['ア','イ','ウ','エ','オ'][i]}</span>${o}
+    </button>`
+  ).join('');
+
+  document.getElementById('quiz-container').innerHTML = `
+    <div class="question-card">
+      <div class="q-header">
+        <span class="q-num">問 ${currentIdx + 1} / ${total}</span>
+        <span class="q-subject">${subjectNames[q.subject] || q.subject}</span>
+      </div>
+      <div class="q-text">${q.q}</div>
+      <div class="options">${optsHTML}</div>
+      <div class="explanation" id="exp-box">
+        <strong>解説：</strong><br>${q.exp}
+        <br><br>
+        <button class="btn" onclick="nextQuestion()" style="margin-top:0.5rem;">
+          ${currentIdx + 1 < currentQuestions.length ? '次の問題へ →' : '結果を見る'}
+        </button>
+      </div>
+    </div>`;
+}
+
+function selectAnswer(idx) {
+  const q = currentQuestions[currentIdx];
+  document.querySelectorAll('.option-btn').forEach(b => b.disabled = true);
+  document.getElementById('opt-' + q.ans).classList.add('correct');
+  if (idx !== q.ans) {
+    document.getElementById('opt-' + idx).classList.add('wrong');
+  } else {
+    correct++;
+  }
+  answered++;
+  document.getElementById('exp-box').classList.add('show');
+}
+
+function nextQuestion() {
+  currentIdx++;
+  if (currentIdx >= currentQuestions.length) {
+    showResult();
+  } else {
+    renderQuestion();
+  }
+}
+
+function showResult() {
+  document.getElementById('quiz-container').innerHTML = '';
+  document.getElementById('quiz-progress').style.display = 'none';
+  const total = currentQuestions.length;
+  const pct = Math.round((correct / total) * 100);
+  let msg = pct >= 80 ? '🎉 合格ライン突破！この調子で！' :
+            pct >= 60 ? '📚 もう少し！弱点を復習しましょう。' :
+            '💪 基礎から見直しが必要です。焦らず一歩ずつ。';
+  document.getElementById('score-display').textContent = `${correct} / ${total}`;
+  document.getElementById('score-msg').textContent = `正解率 ${pct}%　${msg}`;
+  document.getElementById('quiz-result').classList.add('show');
+}
+</script>
+
+</body>
+</html>
